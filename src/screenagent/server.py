@@ -25,7 +25,7 @@ from .paths import PROCESSED, RESULTS, ROOT, RUNS
 
 WEB = ROOT / "web"
 THUMBS = ROOT / "data" / "thumbs"
-app = FastAPI(title="Screen Agent", docs_url=None, redoc_url=None)
+app = FastAPI(title="VLM GUI Grounding", docs_url=None, redoc_url=None)
 
 
 def _jsonl(path: Path) -> list[dict]:

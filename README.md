@@ -1,4 +1,6 @@
-# Screen Agent
+# VLM GUI Grounding
+
+LoRA fine-tuning SmolVLM2-500M to predict screenshot clicks.
 
 Teaching a small vision-language model to answer "where do I click?" on a screenshot
 (GUI grounding), measuring it before and after on a public benchmark, and using it to
@@ -14,7 +16,7 @@ drive a browser agent.
   a Playwright browser agent that completes tasks on a built-in demo site using only
   screenshots, never the page's HTML.
 
-**Online demo:** https://saiiexd.github.io/screen-agent/ shows the recorded results: all 1,272
+**Online demo:** https://saiiexd.github.io/vlm-gui-grounding/ shows the recorded results: all 1,272
 benchmark items with both models' clicks, the training curves and replays of the agent
 runs. No model runs there; live inference needs the local app (see "Run it").
 

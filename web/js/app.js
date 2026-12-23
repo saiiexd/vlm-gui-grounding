@@ -33,7 +33,7 @@ async function render() {
   } catch (err) {
     view.textContent = `Could not load this page: ${err.message}`;
   }
-  document.title = `${route[0].toUpperCase()}${route.slice(1)} · Screen Agent`;
+  document.title = `${route[0].toUpperCase()}${route.slice(1)} · VLM GUI Grounding`;
 }
 
 export async function refreshModelChip() {

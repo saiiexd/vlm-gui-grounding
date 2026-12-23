@@ -61,3 +61,15 @@ Hugging Face id, not a local path. No history rewrite was needed.
   whose clicks or outcome differ from `results/agent_tasks.json`; all 5 matched.
 - Small-screen layout fixes (page no longer wider than the screen) apply to the local
   app too.
+
+## 23 Dec 2026: project name
+
+- The project is now called "VLM GUI Grounding" (subtitle: "LoRA fine-tuning
+  SmolVLM2-500M to predict screenshot clicks"), and the repository is
+  `saiiexd/vlm-gui-grounding`. The name says what the work is: grounding with a
+  vision-language model. The agent is one part of it.
+- GitHub redirects the old repository address. The online demo lives only at
+  https://saiiexd.github.io/vlm-gui-grounding/.
+- The Python package stays `screenagent`, and the module commands, the release file name
+  `screen-agent-adapter-first.tar.gz` and local folder names stay as they are. Renaming
+  them would be churn with no benefit and would break the tested quick start.
