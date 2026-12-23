@@ -1,5 +1,5 @@
 // Agent: watch the click model operate a browser, one step at a time.
-import { h, getJSON } from "../dom.js";
+import { h, getJSON, STATIC } from "../dom.js";
 import { stage } from "../stage.js";
 import { refreshModelChip } from "../app.js";
 
@@ -10,10 +10,12 @@ export default async function (root) {
 
   const url = h("div", { class: "url", text: "about:blank" });
   const screen = h("div", {}, h("div", { class: "stage", style: { aspectRatio: "16 / 10" } },
-    h("p", { class: "sub", style: { padding: "0 24px", textAlign: "center" }, text: "Choose a task and press Run. The browser is headless: what you see here is a screenshot after each step." })));
+    h("p", { class: "sub", style: { padding: "0 24px", textAlign: "center" }, text: STATIC ? "Choose a task and press Replay. These are recordings of the local app: one screenshot after each step."
+      : "Choose a task and press Run. The browser is headless: what you see here is a screenshot after each step." })));
   const steps = h("div", { class: "steps", "aria-live": "polite" });
   const outcome = h("div", {});
-  const runBtn = h("button", { class: "btn btn-primary", type: "button", text: "Run task", onclick: run });
+  const idle = STATIC ? "Replay recorded run" : "Run task";
+  const runBtn = h("button", { class: "btn btn-primary", type: "button", text: idle, onclick: run });
   const taskList = h("div", { class: "task-list" }, tasks.map((t) => h("button", { class: "task", type: "button",
     "aria-pressed": String(t.id === task.id), onclick: (e) => { task = t; [...taskList.children].forEach((b) => b.setAttribute("aria-pressed", String(b === e.currentTarget))); } }, t.goal)));
   const plannerNote = h("p", { class: "sub", text: planners[0].note });
@@ -52,11 +54,27 @@ export default async function (root) {
     steps.scrollTop = steps.scrollHeight;
   }
 
+  async function handle(e) {
+    if (e.type === "frame") { frame = e; drawFrame(); lastClick = null; }
+    else if (e.type === "step") { addStep(e); if (e.action === "click" && e.x != null) { lastClick = { x: e.x, y: e.y }; drawFrame(); await new Promise((ok) => setTimeout(ok, 700)); } }
+    else if (e.type === "done") outcome.replaceChildren(h("div", { class: `outcome ${e.success === true ? "pass" : e.success === false ? "fail" : ""}`, role: "status", text: e.message }));
+  }
+
   async function run() {
     if (running) { aborter?.abort(); return; }
     running = true; runBtn.textContent = "Stop"; steps.replaceChildren(); outcome.replaceChildren(); lastClick = null;
     aborter = new AbortController();
     try {
+      if (STATIC) {
+        // Recorded events of one real run of the local app, replayed at a watchable pace.
+        const { events } = await getJSON(`/api/agent/run/${task.id}`);
+        for (const e of events) {
+          if (aborter.signal.aborted) break;
+          await handle(e);
+          if (e.type === "frame") await new Promise((ok) => setTimeout(ok, 600));
+        }
+        return;
+      }
       const r = await fetch("/api/agent/run", { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ task: task.id, planner }), signal: aborter.signal });
       if (!r.ok) throw new Error(`server answered ${r.status}`);
@@ -70,15 +88,12 @@ export default async function (root) {
         buf = parts.pop();
         for (const part of parts) {
           if (!part.startsWith("data: ")) continue;
-          const e = JSON.parse(part.slice(6));
-          if (e.type === "frame") { frame = e; drawFrame(); lastClick = null; }
-          else if (e.type === "step") { addStep(e); if (e.action === "click" && e.x != null) { lastClick = { x: e.x, y: e.y }; drawFrame(); await new Promise((ok) => setTimeout(ok, 700)); } }
-          else if (e.type === "done") outcome.replaceChildren(h("div", { class: `outcome ${e.success === true ? "pass" : e.success === false ? "fail" : ""}`, role: "status", text: e.message }));
+          await handle(JSON.parse(part.slice(6)));
         }
       }
     } catch (err) {
       if (err.name !== "AbortError") outcome.replaceChildren(h("div", { class: "outcome fail", role: "alert", text: `Run failed: ${err.message}` }));
-    } finally { running = false; runBtn.textContent = "Run task"; refreshModelChip(); }
+    } finally { running = false; runBtn.textContent = idle; refreshModelChip(); }
   }
   return () => aborter?.abort();
 }

@@ -1,5 +1,5 @@
 // Entry point: a small hash router. Each view is a module that returns a DOM node.
-import { getJSON } from "./dom.js";
+import { getJSON, STATIC } from "./dom.js";
 
 const routes = {
   overview: () => import("./views/overview.js"),
@@ -38,6 +38,7 @@ async function render() {
 
 export async function refreshModelChip() {
   const chip = document.getElementById("model-chip");
+  if (STATIC) { chip.textContent = "Recorded results · no live model on this site"; return; }
   try {
     const m = await getJSON("/api/model");
     chip.textContent = m.state === "ready"

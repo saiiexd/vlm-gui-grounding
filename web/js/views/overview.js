@@ -1,5 +1,5 @@
 // Overview: the headline result, a replay of real benchmark items, and the breakdown.
-import { h, fmt, getJSON, emptyState } from "../dom.js";
+import { h, fmt, getJSON, emptyState, benchImg } from "../dom.js";
 import { stage } from "../stage.js";
 
 const ROWS = [["web", "Web"], ["desktop", "Desktop"], ["mobile", "Mobile"], ["text", "Text targets"], ["icon", "Icon targets"]];
@@ -119,7 +119,7 @@ function replay(root, items, hasTuned) {
     clearTimeout(timer); clearInterval(typer);
     const it = pool[k % pool.length];
     counter.textContent = `#${it.n}`;
-    holder.replaceChildren(stage({ src: `/img/bench/${it.img}?w=1200`, w: it.w, h: it.h, bbox: it.bbox,
+    holder.replaceChildren(stage({ src: benchImg(it.img, 1200), w: it.w, h: it.h, bbox: it.bbox,
       base: it.base, tuned: hasTuned ? it.tuned : null, delay: 0.9, live: true }));
     let c = 0;
     line.textContent = "";

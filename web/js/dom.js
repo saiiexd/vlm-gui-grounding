@@ -38,7 +38,18 @@ export const fmt = {
   xy: (p) => (p && p.x != null ? `${p.x.toFixed(3)}, ${p.y.toFixed(3)}` : "no click parsed"),
 };
 
+// The static copy of the interface (GitHub Pages) has no server behind it. It reads the
+// same answers from files written by scripts/export_static.py: /api/agent/tasks ->
+// data/agent_tasks.json. Benchmark screenshots are pre-made in two sizes.
+export const STATIC = document.documentElement.dataset.mode === "static";
+
+export function benchImg(id, w) {
+  if (STATIC) return `img/${w && w <= 400 ? "s" : "l"}/${id}.webp`;
+  return `/img/bench/${id}${w ? `?w=${w}` : ""}`;
+}
+
 export async function getJSON(url) {
+  if (STATIC) url = `data/${url.replace("/api/", "").replaceAll("/", "_")}.json`;
   const r = await fetch(url);
   if (!r.ok) throw new Error(`${url} -> ${r.status}`);
   return r.json();

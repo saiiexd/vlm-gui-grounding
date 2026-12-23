@@ -45,3 +45,19 @@ e-mail-like strings are `maya@example.com` (a demo task) and two raw base-model 
 in `results/base.predictions.jsonl` that the model made up. The release archive holds
 only the adapter, its config and the training logs; its base model reference is the
 Hugging Face id, not a local path. No history rewrite was needed.
+
+## 23 Dec 2026: online demo (GitHub Pages)
+
+- The online demo is the same interface in a static mode (`data-mode="static"` on the
+  page): it reads exported JSON instead of the API. No second interface to maintain.
+- `site/` is made locally by `scripts/export_static.py` and committed, because the
+  export needs `data/processed` and `runs/`, which are not in git. The workflow only
+  joins `web/` and `site/` and deploys.
+- All 727 benchmark screenshots are included at 360 px and 1200 px wide (WebP, about
+  35 MB together), so the Benchmark page hides nothing. Full-size files are not hosted.
+- Playground shows recorded answers for 9 benchmark items picked by a fixed rule
+  (every 97th wide item), hits and misses alike. It does not pretend to run a model.
+- Agent replays one recorded run per task. The export refuses to write a recording
+  whose clicks or outcome differ from `results/agent_tasks.json`; all 5 matched.
+- Small-screen layout fixes (page no longer wider than the screen) apply to the local
+  app too.

@@ -1,5 +1,5 @@
 // Benchmark: every item, both models' clicks, filterable. Nothing is hidden.
-import { h, fmt, getJSON, segmented, emptyState } from "../dom.js";
+import { h, fmt, getJSON, segmented, emptyState, benchImg, STATIC } from "../dom.js";
 import { stage } from "../stage.js";
 
 const PAGE = 60;
@@ -63,7 +63,7 @@ export default async function (root, param) {
   function tile(i) {
     return h("button", { class: "tile", type: "button", role: "option", "data-n": i.n, "aria-selected": String(i.n === state.sel),
       "aria-label": `Item ${i.n}: ${i.instruction}`, onclick: () => select(i.n, false) },
-      h("img", { src: `/img/bench/${i.img}?w=360`, alt: "", loading: "lazy" }),
+      h("img", { src: benchImg(i.img, 360), alt: "", loading: "lazy" }),
       h("span", { class: "pips" },
         i.base ? h("i", { class: `pip ${i.base.hit ? "hit" : "miss"}`, title: `Base: ${i.base.hit ? "right" : "wrong"}` }) : null,
         i.tuned ? h("i", { class: `pip t ${i.tuned.hit ? "hit" : "miss"}`, title: `Fine-tuned: ${i.tuned.hit ? "right" : "wrong"}` }) : null),
@@ -80,7 +80,7 @@ export default async function (root, param) {
     inspector.replaceChildren(
       h("div", { class: "nav-row" }, h("span", { class: "mono", text: `#${i.n} · ${pos + 1} of ${list.length}` }),
         h("span", {}, h("span", { class: "kbd", text: "←" }), " ", h("span", { class: "kbd", text: "→" }), " to move")),
-      stage({ src: `/img/bench/${i.img}?w=1200`, w: i.w, h: i.h, bbox: i.bbox, base: i.base, tuned: i.tuned }),
+      stage({ src: benchImg(i.img, 1200), w: i.w, h: i.h, bbox: i.bbox, base: i.base, tuned: i.tuned }),
       h("p", { class: "instr", text: `“${i.instruction}”` }),
       h("div", { class: "verdicts" }, verdict("Base model", i.base, ""), hasTuned ? verdict("Fine-tuned", i.tuned, "t") : null),
       h("dl", { class: "kv" },
@@ -88,7 +88,7 @@ export default async function (root, param) {
         h("dt", { text: "Target kind" }), h("dd", { text: i.element }),
         h("dt", { text: "Target box" }), h("dd", { text: i.bbox.map((v) => v.toFixed(3)).join(", ") }),
         h("dt", { text: "Screenshot" }), h("dd", { text: `${i.w} × ${i.h}` })),
-      h("a", { class: "btn", href: `/img/bench/${i.img}`, target: "_blank", rel: "noopener", text: "Open full screenshot" }));
+      h("a", { class: "btn", href: benchImg(i.img), target: "_blank", rel: "noopener", text: STATIC ? "Open screenshot" : "Open full screenshot" }));
   }
 
   function verdict(who, p, cls) {

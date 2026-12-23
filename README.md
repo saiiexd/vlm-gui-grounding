@@ -14,6 +14,10 @@ drive a browser agent.
   a Playwright browser agent that completes tasks on a built-in demo site using only
   screenshots, never the page's HTML.
 
+**Online demo:** https://saiiexd.github.io/screen-agent/ shows the recorded results: all 1,272
+benchmark items with both models' clicks, the training curves and replays of the agent
+runs. No model runs there; live inference needs the local app (see "Run it").
+
 ![Overview page: base model 0.0%, fine-tuned 32.4% on ScreenSpot-v2](docs/overview.webp)
 
 | Benchmark browser: where each model clicked | Browser agent completing "choose the Team plan" |
@@ -132,6 +136,9 @@ src/screenagent/   actions, model, prepare_data, train, evaluate, vram_gate,
 web/               interface (no build step) and the demo site in web/demo/
 scripts/           data download and checks, training pipeline
 results/           measured outputs that the interface reads
+site/              data and reduced screenshots for the online demo, written by
+                   scripts/export_static.py; scripts/build_site.sh joins it with web/
+docs/              screenshots, DECISIONS.md
 ```
 
 ## Licences and data
