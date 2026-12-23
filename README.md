@@ -91,7 +91,7 @@ What the numbers mean:
 ## Measured choices
 
 `vram_gate.py` measures memory before training. LoRA on all layers fits at 1024 px
-(4.0 GB peak). At 1536 px it ran out of memory on a square screenshot, so the run
+(4,011 MB peak). At 1536 px it ran out of memory on a square screenshot, so the run
 uses 1024 px.
 
 ## Run it

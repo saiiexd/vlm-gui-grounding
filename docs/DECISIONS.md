@@ -15,8 +15,8 @@ Checked on 23 Dec 2026 (Hugging Face API `cardData.license`, dataset cards, GitH
 | AGUVIS stage 1, original | Apache-2.0 | https://huggingface.co/datasets/xlangai/aguvis-stage1 |
 | AGUVIS stage 1, copy the scripts download | no licence field on the card | https://huggingface.co/datasets/smolagents/aguvis-stage-1 |
 
-`OS-Copilot/ScreenSpot` (v1) does not exist as a public Hugging Face dataset (the API
-answers with an authentication error), so the v1 check used the SeeClick repository.
+`OS-Copilot/ScreenSpot` (v1) is not publicly readable on Hugging Face (the API answers
+with an authentication error), so the v1 check used the SeeClick repository.
 
 Own check: the 1,272 (file name, instruction) pairs in `data/processed/screenspot_v2.jsonl`
 are the same as the three annotation files of the Apache-2.0 original, so the copy
@@ -41,8 +41,9 @@ overrides). The old default named an unrelated local project.
 
 All tracked files and every commit were searched for personal paths, secrets, e-mail
 addresses and tool attribution. Nothing was found besides the lock name above. The only
-e-mail-like strings are `maya@example.com` (a demo task) and two raw base-model answers
-in `results/base.predictions.jsonl` that the model made up. The release archive holds
+e-mail-like strings are `maya@example.com` and `name@company.com` (the demo site) and
+raw base-model answers in `results/base.predictions.jsonl` that the model made up
+(`gog@gmail.com`). The release archive holds
 only the adapter, its config and the training logs; its base model reference is the
 Hugging Face id, not a local path. No history rewrite was needed.
 
