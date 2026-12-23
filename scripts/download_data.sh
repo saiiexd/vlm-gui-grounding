@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Download the benchmark and a slice of the training data. Safe to re-run: it resumes.
-# Usage: bash scripts/download_data.sh
+# Usage: bash scripts/download_data.sh                  (benchmark + training data, ~6 GB)
+#        bash scripts/download_data.sh --benchmark-only (benchmark only, enough to run the app)
 set -u
 cd "$(dirname "$0")/.."
 B=https://huggingface.co/datasets
@@ -30,6 +31,8 @@ shards() {  # shards <subset> <total shards> <indexes...>
 for f in test-00000-of-00002 test-00001-of-00002; do
   get "$B/HongxinLi/ScreenSpot_v2/resolve/main/data/$f.parquet" "data/raw/screenspot_v2/$f.parquet"
 done
+
+[ "${1:-}" = "--benchmark-only" ] && { echo "benchmark downloaded"; exit 0; }
 
 # Training: a slice of Aguvis stage 1, spread over web, mobile and desktop sources.
 shards omniact 15 $(seq 0 14)        # desktop apps (small subset, taken whole)

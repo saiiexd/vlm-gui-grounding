@@ -18,8 +18,8 @@ else
   uv pip install --python .venv/bin/python "torch==2.14.1" "torchvision==0.29.1" \
     --index-url https://download.pytorch.org/whl/cu130
 fi
-uv pip install --python .venv/bin/python "transformers>=4.50" "peft>=0.14" "bitsandbytes>=0.45" \
-  "accelerate>=1.2" "datasets>=3.0" pillow num2words fastapi "uvicorn[standard]" playwright \
+uv pip install --python .venv/bin/python "transformers==5.27.1" "peft==0.22.0" "bitsandbytes==0.51.0" \
+  "accelerate==1.16.0" "datasets==5.2.0" pillow num2words fastapi "uvicorn[standard]" playwright \
   huggingface_hub pyarrow pytest python-multipart
 uv pip install --python .venv/bin/python --no-deps -e .
 .venv/bin/python -c "import torch, transformers, peft; print('torch', torch.__version__, 'transformers', transformers.__version__, 'peft', peft.__version__)"

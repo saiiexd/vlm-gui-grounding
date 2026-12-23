@@ -1,16 +1,16 @@
 [project]
 name = "screenagent"
-version = "0.1.0"
+version = "1.0.0"
 description = "Fine-tuning a small vision-language model to click the right element on a screenshot (GUI grounding), with a browser agent and a results viewer."
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "torch==2.14.1",
     "torchvision==0.29.1",
-    "transformers>=4.50",
-    "peft>=0.14",
-    "bitsandbytes>=0.45",
-    "accelerate>=1.2",
-    "datasets>=3.0",
+    "transformers==5.27.1",
+    "peft==0.22.0",
+    "bitsandbytes==0.51.0",
+    "accelerate==1.16.0",
+    "datasets==5.2.0",
     "pillow",
     "num2words",
     "fastapi",

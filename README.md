@@ -84,6 +84,28 @@ uses 1024 px.
 
 ## Run it
 
+Needs Linux, Python 3.12 through `uv`, and an NVIDIA GPU with 6 GB (the app also runs on
+the CPU, at about 6 s per answer).
+
+**Quick start with the trained adapter** (no training, about 1 GB of downloads besides PyTorch):
+
+```bash
+source env.sh
+bash scripts/setup_env.sh                             # Python 3.12 + CUDA PyTorch
+.venv/bin/python -m playwright install chromium      # browser for the agent
+bash scripts/download_data.sh --benchmark-only        # ScreenSpot-v2 only
+.venv/bin/python -m screenagent.prepare_data --only benchmark
+mkdir -p runs && gh release download v1.0.0 -p 'screen-agent-adapter-first.tar.gz' -D dist
+tar -xzf dist/screen-agent-adapter-first.tar.gz -C runs   # runs/first/best = the adapter
+.venv/bin/python -m screenagent.server                # http://127.0.0.1:8600
+```
+
+The release archive holds the LoRA adapter (`runs/first/best`) and the training logs that
+the Training page shows. Without it the app falls back to the base model and says
+"no adapter" in the header.
+
+**Full reproduction** (data, base score, training, tuned score, agent):
+
 ```bash
 source env.sh
 bash scripts/setup_env.sh                             # Python 3.12 + CUDA PyTorch
