@@ -5,7 +5,7 @@ set -u
 cd "$(dirname "$0")/.."
 source env.sh
 RUN=$1; EDGE=$2; shift 2
-LOCK=${GPU_LOCK:-/tmp/hoh-gpu.lock}
+LOCK=${GPU_LOCK:-/tmp/screenagent-gpu.lock}
 PY=".venv/bin/python -W ignore"
 log() { echo "[$(date +%H:%M)] $*" >> "runs/$RUN.pipeline.log"; }
 mkdir -p runs results

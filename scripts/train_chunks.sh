@@ -6,7 +6,7 @@ set -u
 cd "$(dirname "$0")/.."
 source env.sh
 RUN=$1; shift
-LOCK=${GPU_LOCK:-/tmp/hoh-gpu.lock}
+LOCK=${GPU_LOCK:-/tmp/screenagent-gpu.lock}
 CHUNK=${CHUNK_HOURS:-0.75}
 mkdir -p runs
 until [ -f "runs/$RUN/done.json" ]; do

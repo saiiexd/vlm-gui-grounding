@@ -133,3 +133,24 @@ web/               interface (no build step) and the demo site in web/demo/
 scripts/           data download and checks, training pipeline
 results/           measured outputs that the interface reads
 ```
+
+## Licences and data
+
+- **Code:** MIT, see [LICENSE](LICENSE).
+- **Base model:** [SmolVLM2-500M-Video-Instruct](https://huggingface.co/HuggingFaceTB/SmolVLM2-500M-Video-Instruct)
+  is Apache-2.0. The released LoRA adapter is derived from it and only works together
+  with it; the adapter weights are shared under Apache-2.0 as well.
+- **Benchmark:** ScreenSpot-v2, [OS-Copilot/ScreenSpot-v2](https://huggingface.co/datasets/OS-Copilot/ScreenSpot-v2),
+  Apache-2.0. The download script uses the copy with embedded screenshots,
+  [HongxinLi/ScreenSpot_v2](https://huggingface.co/datasets/HongxinLi/ScreenSpot_v2), whose
+  card states it is adapted from that original. The screenshots in `docs/` and the
+  reduced-size copies in the online demo come from this benchmark. They show third-party
+  apps and websites; names and logos belong to their owners.
+- **Training data:** the AGUVIS stage-1 grounding collection
+  ([xlangai/aguvis-stage1](https://huggingface.co/datasets/xlangai/aguvis-stage1), Apache-2.0;
+  downloaded from the [smolagents/aguvis-stage-1](https://huggingface.co/datasets/smolagents/aguvis-stage-1)
+  copy). It gathers SeeClick, OmniACT, GUIEnv, RICO and other sets, which keep their own
+  terms. No training data is stored in this repository.
+
+Datasets and the base model keep their own licences; the MIT licence covers only the
+code in this repository.

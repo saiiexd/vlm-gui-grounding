@@ -8,7 +8,7 @@ set -u
 cd "$(dirname "$0")/.."
 source env.sh
 RUN=$1; EDGE=$2; shift 2
-LOCK=${GPU_LOCK:-/tmp/hoh-gpu.lock}
+LOCK=${GPU_LOCK:-/tmp/screenagent-gpu.lock}
 mkdir -p runs results
 exec 9>"$LOCK"
 flock 9
