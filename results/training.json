@@ -1,0 +1,23 @@
+{
+  "run": "first",
+  "model": "500m",
+  "model_repo": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+  "image_edge": 1024,
+  "four_bit": false,
+  "rank": 16,
+  "hours": 2.929,
+  "updates": 2410,
+  "screenshots_seen": 19280,
+  "peak_vram_mb": 4603,
+  "trainable_params": 10075136,
+  "best_checkpoint": {
+    "n": 150,
+    "parse_rate": 1.0,
+    "median_dist": 0.03893622456264895,
+    "within_0.05": 0.54,
+    "within_0.10": 0.6666666666666666,
+    "update": 2400,
+    "hours": 2.887
+  },
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU"
+}

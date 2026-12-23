@@ -1,0 +1,42 @@
+[
+  {
+    "model": "500m",
+    "image_edge": 1024,
+    "four_bit": false,
+    "turns": 4,
+    "grad_checkpoint": false,
+    "ok": true,
+    "peak_vram_mb": 4139,
+    "reserved_mb": 4290,
+    "sec_per_step": 4.017,
+    "max_tokens": 562,
+    "loss": 0.01,
+    "trainable_m": 21.7,
+    "gpu_total_mb": 5825
+  },
+  {
+    "model": "500m",
+    "image_edge": 1536,
+    "four_bit": false,
+    "turns": 4,
+    "grad_checkpoint": false,
+    "ok": true,
+    "peak_vram_mb": 5090,
+    "reserved_mb": 5324,
+    "sec_per_step": 5.547,
+    "max_tokens": 694,
+    "loss": 0.006,
+    "trainable_m": 21.7,
+    "gpu_total_mb": 5825
+  },
+  {
+    "model": "500m",
+    "image_edge": 2048,
+    "four_bit": false,
+    "turns": 4,
+    "grad_checkpoint": false,
+    "ok": false,
+    "error": "out of GPU memory",
+    "gpu_total_mb": 5825
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "benchmark_screenshots": 727,
+  "identical_files": 0,
+  "identical_fingerprints": 5,
+  "fingerprints": [
+    "0000000000000000",
+    "0000000080808080",
+    "0101000000000000",
+    "2020000000000000",
+    "8181818181818181"
+  ],
+  "review": "The 5 fingerprint matches were compared side by side on 23 Dec 2026: all 5 pairs are different screens (mostly blank or white pages give the same coarse 64-bit fingerprint). No benchmark screenshot was found in the training or validation data."
+}

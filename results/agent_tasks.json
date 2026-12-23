@@ -1,0 +1,294 @@
+{
+  "tasks": 5,
+  "repeats": 3,
+  "runs": 15,
+  "passed": 6,
+  "per_task": {
+    "dark-mode": 0,
+    "search": 3,
+    "new-project": 0,
+    "upgrade": 3,
+    "invite": 0
+  },
+  "planner": "script",
+  "model": {
+    "state": "ready",
+    "device": "cuda",
+    "model": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+    "adapter": true,
+    "image_edge": 1024
+  },
+  "finished": "2026-12-22T21:51:22+00:00",
+  "detail": [
+    {
+      "task": "dark-mode",
+      "success": false,
+      "message": "The steps ran, but the page does not show the expected result.",
+      "clicks": [
+        {
+          "target": "Settings",
+          "x": 0.0708,
+          "y": 0.3102
+        },
+        {
+          "target": "the Dark mode switch",
+          "x": 0.238,
+          "y": 0.3185
+        }
+      ]
+    },
+    {
+      "task": "dark-mode",
+      "success": false,
+      "message": "The steps ran, but the page does not show the expected result.",
+      "clicks": [
+        {
+          "target": "Settings",
+          "x": 0.0708,
+          "y": 0.3102
+        },
+        {
+          "target": "the Dark mode switch",
+          "x": 0.238,
+          "y": 0.3185
+        }
+      ]
+    },
+    {
+      "task": "dark-mode",
+      "success": false,
+      "message": "The steps ran, but the page does not show the expected result.",
+      "clicks": [
+        {
+          "target": "Settings",
+          "x": 0.0708,
+          "y": 0.3102
+        },
+        {
+          "target": "the Dark mode switch",
+          "x": 0.238,
+          "y": 0.3185
+        }
+      ]
+    },
+    {
+      "task": "search",
+      "success": true,
+      "message": "Task finished. The page confirms the result.",
+      "clicks": [
+        {
+          "target": "the search box",
+          "x": 0.2005,
+          "y": 0.0366
+        }
+      ]
+    },
+    {
+      "task": "search",
+      "success": true,
+      "message": "Task finished. The page confirms the result.",
+      "clicks": [
+        {
+          "target": "the search box",
+          "x": 0.2005,
+          "y": 0.0366
+        }
+      ]
+    },
+    {
+      "task": "search",
+      "success": true,
+      "message": "Task finished. The page confirms the result.",
+      "clicks": [
+        {
+          "target": "the search box",
+          "x": 0.2005,
+          "y": 0.0366
+        }
+      ]
+    },
+    {
+      "task": "new-project",
+      "success": false,
+      "message": "The steps ran, but the page does not show the expected result.",
+      "clicks": [
+        {
+          "target": "Projects",
+          "x": 0.0824,
+          "y": 0.1509
+        },
+        {
+          "target": "the New project button",
+          "x": 0.9361,
+          "y": 0.15
+        },
+        {
+          "target": "the Create button",
+          "x": 0.9747,
+          "y": 0.0606
+        }
+      ]
+    },
+    {
+      "task": "new-project",
+      "success": false,
+      "message": "The steps ran, but the page does not show the expected result.",
+      "clicks": [
+        {
+          "target": "Projects",
+          "x": 0.0824,
+          "y": 0.1509
+        },
+        {
+          "target": "the New project button",
+          "x": 0.9361,
+          "y": 0.15
+        },
+        {
+          "target": "the Create button",
+          "x": 0.9747,
+          "y": 0.0606
+        }
+      ]
+    },
+    {
+      "task": "new-project",
+      "success": false,
+      "message": "The steps ran, but the page does not show the expected result.",
+      "clicks": [
+        {
+          "target": "Projects",
+          "x": 0.0824,
+          "y": 0.1509
+        },
+        {
+          "target": "the New project button",
+          "x": 0.9361,
+          "y": 0.15
+        },
+        {
+          "target": "the Create button",
+          "x": 0.9747,
+          "y": 0.0606
+        }
+      ]
+    },
+    {
+      "task": "upgrade",
+      "success": true,
+      "message": "Task finished. The page confirms the result.",
+      "clicks": [
+        {
+          "target": "Billing",
+          "x": 0.0862,
+          "y": 0.2681
+        },
+        {
+          "target": "Choose Team plan button",
+          "x": 0.4997,
+          "y": 0.4917
+        }
+      ]
+    },
+    {
+      "task": "upgrade",
+      "success": true,
+      "message": "Task finished. The page confirms the result.",
+      "clicks": [
+        {
+          "target": "Billing",
+          "x": 0.0862,
+          "y": 0.2681
+        },
+        {
+          "target": "Choose Team plan button",
+          "x": 0.4997,
+          "y": 0.4917
+        }
+      ]
+    },
+    {
+      "task": "upgrade",
+      "success": true,
+      "message": "Task finished. The page confirms the result.",
+      "clicks": [
+        {
+          "target": "Billing",
+          "x": 0.0862,
+          "y": 0.2681
+        },
+        {
+          "target": "Choose Team plan button",
+          "x": 0.4997,
+          "y": 0.4917
+        }
+      ]
+    },
+    {
+      "task": "invite",
+      "success": false,
+      "message": "The steps ran, but the page does not show the expected result.",
+      "clicks": [
+        {
+          "target": "Members",
+          "x": 0.1964,
+          "y": 0.288
+        },
+        {
+          "target": "the email address field",
+          "x": 0.0602,
+          "y": 0.0602
+        },
+        {
+          "target": "Send invite button",
+          "x": 0.9734,
+          "y": 0.0301
+        }
+      ]
+    },
+    {
+      "task": "invite",
+      "success": false,
+      "message": "The steps ran, but the page does not show the expected result.",
+      "clicks": [
+        {
+          "target": "Members",
+          "x": 0.1964,
+          "y": 0.288
+        },
+        {
+          "target": "the email address field",
+          "x": 0.0602,
+          "y": 0.0602
+        },
+        {
+          "target": "Send invite button",
+          "x": 0.9734,
+          "y": 0.0301
+        }
+      ]
+    },
+    {
+      "task": "invite",
+      "success": false,
+      "message": "The steps ran, but the page does not show the expected result.",
+      "clicks": [
+        {
+          "target": "Members",
+          "x": 0.1964,
+          "y": 0.288
+        },
+        {
+          "target": "the email address field",
+          "x": 0.0602,
+          "y": 0.0602
+        },
+        {
+          "target": "Send invite button",
+          "x": 0.9734,
+          "y": 0.0301
+        }
+      ]
+    }
+  ]
+}

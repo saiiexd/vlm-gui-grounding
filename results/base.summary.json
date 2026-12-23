@@ -1,0 +1,78 @@
+{
+  "accuracy": {
+    "desktop": {
+      "n": 306,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "desktop_icon": {
+      "n": 126,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "desktop_text": {
+      "n": 180,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "icon": {
+      "n": 554,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "mobile": {
+      "n": 449,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "mobile_icon": {
+      "n": 191,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "mobile_text": {
+      "n": 258,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "overall": {
+      "n": 1272,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "text": {
+      "n": 718,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "web": {
+      "n": 517,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "web_icon": {
+      "n": 237,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "web_text": {
+      "n": 280,
+      "correct": 0,
+      "accuracy": 0.0
+    }
+  },
+  "parse_rate": 0.0,
+  "median_ms": 221,
+  "tag": "base",
+  "benchmark": "ScreenSpot-v2 (HongxinLi/ScreenSpot_v2)",
+  "n_items": 1272,
+  "complete": true,
+  "model": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+  "adapter": null,
+  "four_bit": false,
+  "image_edge": 1024,
+  "device": "cuda",
+  "peak_vram_mb": 1109,
+  "commit": null,
+  "finished": "2026-12-22T18:29:49+00:00"
+}
