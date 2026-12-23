@@ -73,3 +73,10 @@ Hugging Face id, not a local path. No history rewrite was needed.
 - The Python package stays `screenagent`, and the module commands, the release file name
   `screen-agent-adapter-first.tar.gz` and local folder names stay as they are. Renaming
   them would be churn with no benefit and would break the tested quick start.
+
+## 23 Dec 2026: first deploy had no data files
+
+The first two Pages deploys served the interface and screenshots but no `data/*.json`:
+the ignore rule `data/` also matched `site/data/`, so those files were never committed.
+The rule is now `/data/` (top-level folder only), and `scripts/build_site.sh` stops with
+an error when a data file is missing, so a build like that can no longer deploy.

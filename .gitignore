@@ -1,6 +1,6 @@
 .venv/
 .cache/
-data/
+/data/
 runs/
 __pycache__/
 *.pyc
